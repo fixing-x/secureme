@@ -1,10 +1,8 @@
 <p align="center">
   <h1 align="center">🛡️ SecureMe</h1>
   <p align="center">
-    <em>An agent skill that quietly hardens your JavaScript supply chain — so you don't have to think about it.</em>
+    <em>An agent skill that quietly hardens your JavaScript Security — so you don't have to think about it.</em>
   </p>
-  <p align="center">
-    <a href="#installation">Install</a> · <a href="#what-it-does">What It Does</a> · <a href="#contributing">Contribute</a> · <a href="#license">License</a>
   </p>
 </p>
 
@@ -12,11 +10,9 @@
 
 ## Hey there 👋
 
-I'm a hobbyist coder — not a security researcher, not a professional pen-tester, just someone who codes on weekends and worries about the same things you probably do.
+I'm a hobbyist coder,A while back I started reading about supply chain attacks — how a single `npm install` can run arbitrary code on your machine, how typosquatted packages sit on the registry waiting for a careless typo, how lock files can be quietly tampered with in PRs nobody reviews. It genuinely scared me. And what scared me even more was realizing that most of us (myself included) had **zero** protections in place.
 
-A while back I started reading about supply chain attacks — how a single `npm install` can run arbitrary code on your machine, how typosquatted packages sit on the registry waiting for a careless typo, how lock files can be quietly tampered with in PRs nobody reviews. It genuinely scared me. And what scared me even more was realizing that most of us (myself included) had **zero** protections in place.
-
-So I made this. **SecureMe** is an [Agent Skill](https://agentskills.io) — a set of instructions that teaches AI coding assistants (like Claude, Gemini, Cursor, etc.) to automatically harden your project's package manager configuration every time they install a package, set up a project, or touch your CI pipeline. No prompting required. The agent just... does it.
+So I made this. **SecureMe** is an Agent Skill — a set of instructions that teaches AI coding assistants (like Claude, Gemini, Cursor, etc.) to automatically harden your project's package manager configuration every time they install a package, set up a project, or touch your CI pipeline. No prompting required. The agent just... does it.
 
 This is my first real attempt at making the agentic coding environment a little safer for everyone. It's almost certainly incomplete. It probably has blind spots. But I figured an imperfect shield is better than no shield at all — and maybe, with your help, we can make it better.
 
@@ -57,7 +53,7 @@ No manual prompting. No "please secure this." It just happens.
 The fastest way to add SecureMe to any project — works with any agent that supports the [Agent Skills spec](https://agentskills.io):
 
 ```bash
-npx skills add <owner>/secureme
+npx skills add fixing-x/secureme
 ```
 
 > Replace `<owner>` with the GitHub username or org where this repo is published (e.g., `npx skills add yourname/secureme`).
