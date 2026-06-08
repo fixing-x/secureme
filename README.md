@@ -51,7 +51,6 @@ The fastest way to add SecureMe to any project — works with any agent that sup
 npx skills add fixing-x/secureme
 ```
 
-> Replace `<owner>` with the GitHub username or org where this repo is published (e.g., `npx skills add yourname/secureme`).
 
 That's it. The skill gets installed into `.agents/skills/secureme/` in your project, and your agent picks it up automatically next session.
 
