@@ -9,12 +9,7 @@
 ---
 
 ## Hey there 👋
-
-I'm a hobbyist coder,A while back I started reading about supply chain attacks — how a single `npm install` can run arbitrary code on your machine, how typosquatted packages sit on the registry waiting for a careless typo, how lock files can be quietly tampered with in PRs nobody reviews. It genuinely scared me. And what scared me even more was realizing that most of us (myself included) had **zero** protections in place.
-
-So I made this. **SecureMe** is an Agent Skill — a set of instructions that teaches AI coding assistants (like Claude, Gemini, Cursor, etc.) to automatically harden your project's package manager configuration every time they install a package, set up a project, or touch your CI pipeline. No prompting required. The agent just... does it.
-
-This is my first real attempt at making the agentic coding environment a little safer for everyone. It's almost certainly incomplete. It probably has blind spots. But I figured an imperfect shield is better than no shield at all — and maybe, with your help, we can make it better.
+Got spooked reading about supply chain attacks — one bad npm install can own your entire machine, and most of us had zero protections. So I taught AI agents to do what we keep forgetting: lock things down. SecureMe silently hardens your package manager every time your agent touches it. No prompting. No remembering. It just... does it. This is v1 — incomplete, imperfect, but shipping. PRs welcome, perfection not required. 🛡️
 
 If this skill saves even one developer from a compromised `postinstall` script, it was worth building.
 
