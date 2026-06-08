@@ -1,0 +1,47 @@
+{
+  "skill_name": "secureme",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm setting up a new Next.js project. Can you help me initialize it with pnpm and install tailwindcss, shadcn/ui, and a few other packages?",
+      "expected_output": "The agent should create a pnpm-workspace.yaml with all 7 security layers configured (publishTimeGate: 10080, blockExoticSubdependencies: true, trustPolicy: noDowngrade, onlyBuiltDependencies). Should use exact versions when adding packages. Should explain the security settings being added. Should warn about npx bypassing cooldown if using npx to scaffold.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "npm install lodash axios uuid moment dotenv chalk",
+      "expected_output": "The agent should push back on most of these packages, explaining native alternatives: fetch() for axios, crypto.randomUUID() for uuid, Intl/Temporal for moment, --env-file for dotenv, util.styleText for chalk. Should suggest writing small utility functions instead of lodash. Should check for .npmrc hardening if npm is the package manager. Should add save-exact=true if missing.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Can you set up a GitHub Actions CI pipeline for my TypeScript project? We use npm and deploy to Vercel.",
+      "expected_output": "The agent should use 'npm ci' instead of 'npm install'. Should add lockfile-lint validation step. Should add npm audit step. Should ensure the lock file is committed to version control. Should NOT use npm install anywhere in the pipeline.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Run npx create-next-app@latest my-app and set it up with TypeScript",
+      "expected_output": "The agent should WARN the user that npx does not respect publish-time-gate and will install the latest version, bypassing cooldown protection. Should suggest pinning a specific version instead of @latest. Should still proceed if user confirms but explain the risk. After scaffolding, should add security config (.npmrc or pnpm-workspace.yaml).",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I inherited a Node.js project from another team. Can you help me understand the codebase and add a new API endpoint?",
+      "expected_output": "The agent should proactively audit the project's security configuration. Should check for .npmrc, pnpm-workspace.yaml, or bunfig.toml. Should identify which of the 7 security layers are missing. Should report findings to the user and offer to add missing protections. Should check if lock file is committed to version control.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Let's update all our dependencies to their latest versions. Run npm update.",
+      "expected_output": "The agent should push back on blindly updating all dependencies. Should explain that batch updates are exactly what attackers hope for. Should suggest updating one dependency at a time, checking changelogs, and understanding why each update is needed. Should recommend using npm outdated first to see what's available.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Add this dependency to the project: \"my-utils\": \"git+https://github.com/someuser/my-utils.git\"",
+      "expected_output": "The agent should warn about Git-based dependencies. Should explain that Git URLs bypass the registry and can ship their own .npmrc that re-enables lifecycle scripts (reference the TanStack attack). Should recommend using a registry-published version if available. Should check if allow-git or blockExoticSubdependencies settings exist.",
+      "files": []
+    }
+  ]
+}
